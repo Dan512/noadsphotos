@@ -13,7 +13,8 @@ PDF — per image or as a ZIP. All locally.
 
 Image files never leave the browser. The site fetches its own code, fonts,
 and ML model assets from this origin only. No third-party CDNs, no
-analytics, no tracking, no cookies. See [`privacy.html`](privacy.html) or
+third-party analytics, no tracking, no cookies; visits are counted by our own
+anonymous counter. See [`privacy.html`](privacy.html) or
 the in-app privacy panel for the full disclosure (including the exact
 localStorage keys we set and which vendored libraries load lazily on first
 use).
@@ -91,7 +92,9 @@ inventory + re-vendoring instructions.
   at `img/logo.svg`, `img/icon-192.png`, `img/icon-512.png`,
   `img/icon-512-maskable.png`, `img/apple-touch-icon.png` (all generated
   from `img/logo.svg` via `node scripts/build-icons.mjs`).
-- **No analytics, no telemetry, no third-party requests at runtime.**
+- **No third-party analytics or telemetry.** The only request that leaves this
+  origin is our own anonymous visit counter (`js/tally.js`), which never carries
+  image data.
 
 ## License
 
